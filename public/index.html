@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Campus Portal &amp; Helpdesk Triage (PS-02)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Header -->
+  <header class="portal-header h-16 px-4 lg:px-6 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <button
+        id="sidebar-toggle"
+        type="button"
+        class="hamburger-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="portal-sidebar"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 via-violet-600 to-teal-500 text-white flex items-center justify-center font-bold shadow-sm shrink-0">
+          SC
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-900 text-sm sm:text-base truncate">Smart Campus Portal</span>
+            <span id="header-section-pill" class="hidden sm:inline-flex badge bg-sky-100 text-blue-800 border border-sky-200">
+              Home
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 truncate hidden md:block">
+            PS-02: Campus Helpdesk Triage &amp; Student Services
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button
+        id="header-new-complaint-btn"
+        type="button"
+        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition"
+      >
+        <span>+</span> New Complaint
+      </button>
+
+      <button
+        id="ai-config-btn"
+        type="button"
+        class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-violet-200 bg-violet-50 hover:bg-violet-100 text-violet-800 text-xs font-semibold transition"
+        title="Configure optional Gemini API key"
+      >
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span id="ai-status-label">AI: Smart Fallback</span>
+      </button>
+
+      <!-- Auth Header Area -->
+      <div id="header-auth-area" class="flex items-center gap-2">
+        <button
+          id="open-auth-btn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-lg border border-blue-300 bg-sky-50 text-blue-700 hover:bg-sky-100 text-xs sm:text-sm font-semibold transition"
+        >
+          Sign In
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="portal-shell">
+    <!-- Backdrop for mobile/drawer -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop desktop-hidden"></div>
+
+    <!-- Collapsible Sidebar -->
+    <aside id="portal-sidebar" class="portal-sidebar desktop-pinned p-3.5" aria-label="Portal Navigation">
+      <div>
+        <div class="px-2 pb-2 mb-2 border-b border-sky-100 flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Campus Modules</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-gradient-to-r from-sky-100 to-violet-100 text-indigo-700 border border-indigo-200 font-semibold">10 Sections</span>
+        </div>
+        <nav id="sidebar-nav" class="space-y-1">
+          <button class="nav-item active" data-section="home">
+            <span class="nav-icon">&#127968;</span><span>Home</span>
+          </button>
+          <button class="nav-item" data-section="helpdesk">
+            <span class="nav-icon">&#128736;</span><span>Helpdesk &amp; Complaints</span>
+          </button>
+          <button class="nav-item" data-section="notices">
+            <span class="nav-icon">&#128226;</span><span>Notices &amp; Announcements</span>
+          </button>
+          <button class="nav-item" data-section="lost-found">
+            <span class="nav-icon">&#128269;</span><span>Lost &amp; Found</span>
+          </button>
+          <button class="nav-item" data-section="facilities">
+            <span class="nav-icon">&#127970;</span><span>Facility Directory</span>
+          </button>
+          <button class="nav-item" data-section="bus-routes">
+            <span class="nav-icon">&#128652;</span><span>Bus &amp; Routes</span>
+          </button>
+          <button class="nav-item" data-section="sports">
+            <span class="nav-icon">&#127936;</span><span>Sports Equipment</span>
+          </button>
+          <button class="nav-item" data-section="library">
+            <span class="nav-icon">&#128218;</span><span>Library Desk</span>
+          </button>
+          <button class="nav-item" data-section="attendance">
+            <span class="nav-icon">&#128202;</span><span>Attendance Help</span>
+          </button>
+          <button class="nav-item" data-section="my-requests">
+            <span class="nav-icon">&#128203;</span><span>My Requests</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Account Card -->
+      <div id="sidebar-account-box" class="mt-4 pt-3 border-t border-slate-100"></div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="portal-main" class="portal-main with-pinned-sidebar p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+
+      <!-- 1. HOME -->
+      <section id="section-home" class="portal-section active space-y-6">
+        <div class="card overflow-hidden border border-sky-200 bg-gradient-to-br from-white via-sky-50 to-indigo-50/70 shadow-sm">
+          <div class="h-1.5 w-full bg-gradient-to-r from-blue-500 via-violet-500 via-pink-500 to-emerald-500"></div>
+          <div class="p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-sky-200 text-indigo-700 text-xs font-semibold mb-2 shadow-xs">
+                Smart Campus Portal • Role-Based Access &amp; AI Triage
+              </span>
+              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Centralized Campus Support &amp; Services</h1>
+              <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-2xl">
+                Report campus issues with photo evidence, get instant AI department routing, track your personal request history, and access campus services in one place.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="window.portalApp.navigate('helpdesk')"
+                class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white font-semibold text-sm shadow-sm transition"
+              >
+                Open Helpdesk
+              </button>
+              <button
+                type="button"
+                id="home-signin-cta"
+                class="px-4 py-2.5 rounded-xl bg-white hover:bg-sky-50 text-blue-700 border border-blue-200 font-semibold text-sm shadow-xs transition"
+              >
+                Student / Staff Login
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auth Security Banner -->
+        <div id="home-auth-status-banner"></div>
+
+        <!-- Live Aggregate Counters (No Personal Info) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+          <div class="card p-4 border-t-4 border-t-blue-500 bg-gradient-to-b from-sky-50/60 to-white">
+            <div class="text-xs font-semibold text-slate-500">Active Helpdesk</div>
+            <div id="kpi-active-helpdesk" class="text-2xl font-bold text-blue-600 mt-1">-</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Open &amp; In Progress</div>
+          </div>
+          <div class="card p-4 border-t-4 border-t-rose-500 bg-gradient-to-b from-rose-50/60 to-white">
+            <div class="text-xs font-semibold text-slate-500">Urgent / High</div>
+            <div id="kpi-urgent-helpdesk" class="text-2xl font-bold text-rose-600 mt-1">-</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Priority queue</div>
+          </div>
+          <div class="card p-4 border-t-4 border-t-violet-500 bg-gradient-to-b from-violet-50/60 to-white">
+            <div class="text-xs font-semibold text-slate-500">Campus Notices</div>
+            <div id="kpi-notices" class="text-2xl font-bold text-violet-700 mt-1">-</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Sample announcements</div>
+          </div>
+          <div class="card p-4 border-t-4 border-t-amber-500 bg-gradient-to-b from-amber-50/60 to-white">
+            <div class="text-xs font-semibold text-slate-500">Lost &amp; Found</div>
+            <div id="kpi-lost-found" class="text-2xl font-bold text-amber-600 mt-1">-</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Unclaimed items</div>
+          </div>
+          <div class="card p-4 border-t-4 border-t-emerald-500 bg-gradient-to-b from-emerald-50/60 to-white col-span-2 sm:col-span-1">
+            <div class="text-xs font-semibold text-slate-500">Sports Gear Free</div>
+            <div id="kpi-sports" class="text-2xl font-bold text-emerald-600 mt-1">-</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Available at desks</div>
+          </div>
+        </div>
+
+        <!-- Quick Launch Grid -->
+        <div>
+          <h2 class="text-base font-bold text-slate-800 mb-3">Quick Launch Campus Services</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <button type="button" onclick="window.portalApp.navigate('helpdesk')" class="card p-4 text-left hover:border-blue-400 hover:-translate-y-0.5 transition">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-2">&#128736;</div>
+              <div class="font-bold text-slate-900">Helpdesk &amp; AI Triage</div>
+              <p class="text-xs text-slate-500 mt-1">Submit issues with photo evidence or manage tickets (staff).</p>
+            </button>
+            <button type="button" onclick="window.portalApp.navigate('my-requests')" class="card p-4 text-left hover:border-violet-400 hover:-translate-y-0.5 transition">
+              <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center text-xl mb-2">&#128203;</div>
+              <div class="font-bold text-slate-900">My Request History</div>
+              <p class="text-xs text-slate-500 mt-1">Private view of your own complaints, library items, and staff notes.</p>
+            </button>
+            <button type="button" onclick="window.portalApp.navigate('facilities')" class="card p-4 text-left hover:border-teal-400 hover:-translate-y-0.5 transition">
+              <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-xl mb-2">&#127970;</div>
+              <div class="font-bold text-slate-900">Facility Directory</div>
+              <p class="text-xs text-slate-500 mt-1">Find departments, locations, contacts, and report issues directly.</p>
+            </button>
+            <button type="button" onclick="window.portalApp.navigate('notices')" class="card p-4 text-left hover:border-amber-400 hover:-translate-y-0.5 transition">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-2">&#128226;</div>
+              <div class="font-bold text-slate-900">Notices &amp; Announcements</div>
+              <p class="text-xs text-slate-500 mt-1">Read campus updates by category (clearly labeled sample notices).</p>
+            </button>
+            <button type="button" onclick="window.portalApp.navigate('lost-found')" class="card p-4 text-left hover:border-rose-400 hover:-translate-y-0.5 transition">
+              <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl mb-2">&#128269;</div>
+              <div class="font-bold text-slate-900">Lost &amp; Found</div>
+              <p class="text-xs text-slate-500 mt-1">Post lost/found items with masked contact privacy.</p>
+            </button>
+            <button type="button" onclick="window.portalApp.navigate('library')" class="card p-4 text-left hover:border-emerald-400 hover:-translate-y-0.5 transition">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-2">&#128218;</div>
+              <div class="font-bold text-slate-900">Library &amp; Sports Desks</div>
+              <p class="text-xs text-slate-500 mt-1">Submit book returns/renewals and check sports gear availability.</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. HELPDESK & COMPLAINTS -->
+      <section id="section-helpdesk" class="portal-section space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Helpdesk &amp; Complaints</h1>
+            <p class="text-sm text-slate-500">AI-powered department routing, photo evidence, and role-protected triage.</p>
+          </div>
+          <!-- Sub-tabs are rendered dynamically based on authenticated role -->
+          <div id="helpdesk-subtabs" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Logged-out gate for Helpdesk -->
+        <div id="helpdesk-auth-gate" class="card p-6 space-y-4 hidden">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg shrink-0">
+              &#128274;
+            </div>
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Sign In Required for Helpdesk &amp; Personal Requests</h2>
+              <p class="text-sm text-slate-600 mt-1">
+                To protect student privacy and ensure students only view their own complaints, Helpdesk submissions, photo evidence, and Staff Triage Dashboard require backend authentication.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <button type="button" onclick="window.portalApp.openAuthModal('student')" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+                  Student Login
+                </button>
+                <button type="button" onclick="window.portalApp.openAuthModal('staff')" class="px-4 py-2 rounded-lg border border-blue-600 text-blue-700 hover:bg-blue-50 text-sm font-semibold">
+                  Staff / Admin Login
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Complaint View (Authenticated Student or Staff) -->
+        <div id="helpdesk-submit-view" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 card p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h2 class="text-lg font-bold text-slate-900">Submit a Campus Support Request</h2>
+              <span class="badge bg-blue-50 text-blue-700 border border-blue-200">AI Auto-Triage Enabled</span>
+            </div>
+
+            <!-- Quick Demo Examples -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-xs font-semibold text-slate-600 mb-2">Quick Demo Examples (click to fill):</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="demo-example-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-blue-400 text-xs font-medium text-slate-700" data-example="wifi">
+                  Library Wi-Fi Down
+                </button>
+                <button type="button" class="demo-example-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-blue-400 text-xs font-medium text-slate-700" data-example="pipe">
+                  Hostel Pipe Leak
+                </button>
+                <button type="button" class="demo-example-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-blue-400 text-xs font-medium text-slate-700" data-example="lock">
+                  Jammed Door Lock
+                </button>
+              </div>
+            </div>
+
+            <form id="ticket-form" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
+                  <input id="ticket-name" type="text" readonly class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-700" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Institutional Email</label>
+                  <input id="ticket-email" type="email" readonly class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-700" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="ticket-phone" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Contact Phone <span class="text-slate-400 font-normal">(Optional, kept private)</span>
+                  </label>
+                  <input id="ticket-phone" type="tel" placeholder="+91 98765 43210" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-blue-500 focus:outline-none text-sm" />
+                </div>
+                <div>
+                  <label for="ticket-location" class="block text-xs font-semibold text-slate-700 mb-1">Campus Location *</label>
+                  <input id="ticket-location" type="text" required placeholder="e.g., Hostel B, Room 204" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-blue-500 focus:outline-none text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label for="ticket-title" class="block text-xs font-semibold text-slate-700 mb-1">Issue Title *</label>
+                <input id="ticket-title" type="text" required placeholder="Short summary of the problem" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-blue-500 focus:outline-none text-sm" />
+              </div>
+
+              <div>
+                <label for="ticket-description" class="block text-xs font-semibold text-slate-700 mb-1">Describe the Problem *</label>
+                <textarea id="ticket-description" rows="3" required placeholder="Explain what happened, since when, and if any class/exam is impacted..." class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-blue-500 focus:outline-none text-sm"></textarea>
+              </div>
+
+              <!-- Photo Evidence Upload -->
+              <div class="evidence-dropzone space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <label for="ticket-evidence" class="block text-xs font-bold text-slate-800">
+                      Photo Evidence <span class="text-slate-500 font-normal">(Optional • JPG, PNG, WEBP • Max 3 MB)</span>
+                    </label>
+                    <p class="text-[11px] text-slate-500">Only you and authorized campus staff can view uploaded evidence.</p>
+                  </div>
+                  <label for="ticket-evidence" class="cursor-pointer px-3 py-1.5 rounded-lg bg-white border border-blue-300 text-blue-700 hover:bg-blue-50 text-xs font-semibold">
+                    Choose Image
+                  </label>
+                  <input id="ticket-evidence" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+                </div>
+
+                <div id="evidence-error" class="hidden text-xs font-semibold text-rose-600"></div>
+
+                <div id="evidence-preview-box" class="hidden pt-2 border-t border-blue-100 flex flex-col sm:flex-row sm:items-center gap-3">
+                  <img id="evidence-preview-img" alt="Selected evidence preview" class="evidence-thumb" />
+                  <div class="space-y-1.5">
+                    <div id="evidence-file-meta" class="text-xs font-medium text-slate-700"></div>
+                    <button id="remove-evidence-btn" type="button" class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold">
+                      Remove Photo
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="ticket-form-error" class="hidden text-sm font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-lg p-2.5"></div>
+
+              <div class="flex flex-wrap gap-2.5 pt-1">
+                <button id="preview-triage-btn" type="button" class="px-4 py-2 rounded-xl border border-blue-600 text-blue-700 hover:bg-blue-50 text-sm font-semibold transition">
+                  Preview AI Triage
+                </button>
+                <button id="submit-ticket-btn" type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition">
+                  Submit Support Request
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- AI Preview & Confirmation Sidebar -->
+          <div class="space-y-4">
+            <div id="triage-preview-card" class="card p-5 space-y-3">
+              <h3 class="text-sm font-bold text-slate-800">AI Triage Analysis</h3>
+              <p class="text-xs text-slate-500">
+                Click <strong>Preview AI Triage</strong> or submit your request to see automated department routing and priority scoring.
+              </p>
+              <div id="triage-preview-output" class="hidden space-y-2.5 pt-2 border-t border-slate-100 text-sm"></div>
+            </div>
+
+            <div id="ticket-confirmation-card" class="hidden card p-5 border-emerald-200 bg-emerald-50/50 space-y-2.5"></div>
+
+            <div class="card p-4 text-xs text-slate-600 space-y-1.5 bg-blue-50/60 border-blue-100">
+              <div class="font-bold text-blue-900">Privacy &amp; Contact Protection</div>
+              <p>Your institutional email and optional phone number are never shown on public pages—only to you and authorized triage staff.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Own History View -->
+        <div id="helpdesk-student-history-view" class="hidden space-y-4">
+          <div class="card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">My Submitted Complaints</h2>
+              <p class="text-xs text-slate-500">Strictly scoped to your account—you cannot view other students' tickets.</p>
+            </div>
+            <button type="button" id="refresh-student-history-btn" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
+              Refresh List
+            </button>
+          </div>
+          <div id="student-tickets-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Staff Triage Dashboard (NEVER rendered or populated for students!) -->
+        <div id="helpdesk-staff-view" class="hidden space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="card p-4">
+              <div class="text-xs font-semibold text-slate-500">Total Tickets</div>
+              <div id="staff-kpi-total" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs font-semibold text-slate-500">Open / Active</div>
+              <div id="staff-kpi-open" class="text-2xl font-bold text-blue-700 mt-1">0</div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs font-semibold text-slate-500">Urgent &amp; High</div>
+              <div id="staff-kpi-urgent" class="text-2xl font-bold text-rose-600 mt-1">0</div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs font-semibold text-slate-500">Resolved / Closed</div>
+              <div id="staff-kpi-resolved" class="text-2xl font-bold text-emerald-600 mt-1">0</div>
+            </div>
+          </div>
+
+          <div class="card p-4 flex flex-wrap items-center gap-2.5">
+            <input id="staff-filter-q" type="search" placeholder="Search ID, title, student, location..." class="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <select id="staff-filter-category" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"></select>
+            <select id="staff-filter-priority" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"></select>
+            <select id="staff-filter-status" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"></select>
+            <button id="staff-reset-demo-btn" type="button" class="px-3 py-2 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">
+              Reset Sample Data
+            </button>
+          </div>
+
+          <div id="staff-tickets-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- 3. NOTICES & ANNOUNCEMENTS -->
+      <section id="section-notices" class="portal-section space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Notices &amp; Announcements</h1>
+            <p class="text-sm text-slate-500">Campus-wide updates filtered by department or keyword.</p>
+          </div>
+          <div id="notices-staff-actions"></div>
+        </div>
+
+        <div class="sample-banner">
+          <strong>Sample Data Notice:</strong> Pre-loaded notices below are clearly labeled demonstration items and do not represent live college circulars.
+        </div>
+
+        <!-- Staff-Only Notice Form -->
+        <form id="notice-create-form" class="hidden card p-5 space-y-3 border-blue-200 bg-blue-50/30">
+          <div class="font-bold text-sm text-slate-900">Publish New Notice (Staff Only)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="notice-title" type="text" placeholder="Notice title *" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" required />
+            <select id="notice-category" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+              <option>IT &amp; Network</option>
+              <option>Academics</option>
+              <option>Library</option>
+              <option>Events &amp; Sports</option>
+              <option>General</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input id="notice-date" type="date" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+            <input id="notice-desc" type="text" placeholder="Announcement description *" class="sm:col-span-3 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" required />
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" class="px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold">Publish Notice</button>
+            <button type="button" id="cancel-notice-btn" class="px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold">Cancel</button>
+          </div>
+        </form>
+
+        <div class="card p-4 flex flex-wrap gap-2.5">
+          <input id="notices-search" type="search" placeholder="Search notices..." class="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          <select id="notices-filter-category" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+            <option value="All">All Categories</option>
+            <option value="IT & Network">IT &amp; Network</option>
+            <option value="Academics">Academics</option>
+            <option value="Library">Library</option>
+            <option value="Events & Sports">Events &amp; Sports</option>
+            <option value="General">General</option>
+          </select>
+        </div>
+
+        <div id="notices-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- 4. LOST & FOUND -->
+      <section id="section-lost-found" class="portal-section space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Lost &amp; Found</h1>
+            <p class="text-sm text-slate-500">Report lost or found belongings. Personal contact info is masked publicly.</p>
+          </div>
+          <button id="toggle-lf-form-btn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+            + Report Lost / Found Item
+          </button>
+        </div>
+
+        <div class="sample-banner">
+          <strong>Sample &amp; Privacy Notice:</strong> Pre-loaded listings are sample items. Reporter emails are masked (e.g., <code>aa***@campus.edu</code>) for non-owners.
+        </div>
+
+        <form id="lf-form" class="hidden card p-5 space-y-3">
+          <div class="font-bold text-sm text-slate-900">Submit Lost or Found Report</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <select id="lf-type" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+              <option value="Lost">Lost Item</option>
+              <option value="Found">Found Item</option>
+            </select>
+            <input id="lf-item-name" type="text" placeholder="Item name (e.g., Scientific Calculator) *" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
+            <input id="lf-location" type="text" placeholder="Where lost/found *" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input id="lf-date" type="date" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <input id="lf-description" type="text" placeholder="Identifying details (color, brand, etc.)" class="sm:col-span-3 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold">Post Listing</button>
+            <button type="button" id="cancel-lf-btn" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancel</button>
+          </div>
+        </form>
+
+        <div class="card p-4 flex flex-wrap gap-2.5">
+          <input id="lf-search" type="search" placeholder="Search lost & found..." class="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          <select id="lf-filter-type" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+            <option value="All">Lost &amp; Found</option>
+            <option value="Lost">Lost Only</option>
+            <option value="Found">Found Only</option>
+          </select>
+          <select id="lf-filter-status" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+            <option value="All">All Statuses</option>
+            <option value="Unclaimed">Unclaimed</option>
+            <option value="Claimed">Claimed</option>
+          </select>
+        </div>
+
+        <div id="lf-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- 5. FACILITY DIRECTORY -->
+      <section id="section-facilities" class="portal-section space-y-5">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Facility Directory</h1>
+          <p class="text-sm text-slate-500">Find campus departments, locations, sample contact persons, and what problems they handle.</p>
+        </div>
+
+        <div class="sample-banner">
+          <strong>Sample Data:</strong> Department extensions and contact names are sample workshop placeholders.
+        </div>
+
+        <div class="card p-4">
+          <input id="facilities-search" type="search" placeholder="Search departments or issues (e.g., wifi, plumbing, exam, library)..." class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
+        </div>
+
+        <div id="facilities-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- 6. BUS & ROUTES -->
+      <section id="section-bus-routes" class="portal-section space-y-5">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Bus &amp; Shuttle Routes</h1>
+          <p class="text-sm text-slate-500">Static campus shuttle timetable and stop list.</p>
+        </div>
+
+        <div class="sample-banner">
+          <strong>Static Sample Schedule:</strong> These bus routes and departure times are sample workshop data. Live GPS bus tracking is intentionally omitted.
+        </div>
+
+        <div id="bus-routes-list" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- 7. SPORTS EQUIPMENT -->
+      <section id="section-sports" class="portal-section space-y-5">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Sports Equipment</h1>
+          <p class="text-sm text-slate-500">Check equipment availability across campus sports counters.</p>
+        </div>
+
+        <div class="sample-banner">
+          <strong>Sample Inventory:</strong> Status (Available / Issued) updates only when authorized Sports/Admin staff record an issue or return—no fake live tracking.
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="card p-4">
+            <div class="text-xs text-slate-500 font-semibold">Total Items</div>
+            <div id="sports-total" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+          </div>
+          <div class="card p-4">
+            <div class="text-xs text-slate-500 font-semibold">Available</div>
+            <div id="sports-available" class="text-2xl font-bold text-emerald-600 mt-1">0</div>
+          </div>
+          <div class="card p-4">
+            <div class="text-xs text-slate-500 font-semibold">Issued</div>
+            <div id="sports-issued" class="text-2xl font-bold text-amber-600 mt-1">0</div>
+          </div>
+        </div>
+
+        <div class="card p-4 flex flex-wrap gap-2.5">
+          <input id="sports-search" type="search" placeholder="Search equipment or counter..." class="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          <select id="sports-filter-status" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+            <option value="All">All Statuses</option>
+            <option value="Available">Available</option>
+            <option value="Issued">Issued</option>
+          </select>
+        </div>
+
+        <div id="sports-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- 8. LIBRARY DESK -->
+      <section id="section-library" class="portal-section space-y-5">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Library Desk</h1>
+          <p class="text-sm text-slate-500">Submit book return or renewal requests and track status updates.</p>
+        </div>
+
+        <div id="library-auth-gate" class="hidden card p-5 space-y-3">
+          <div class="font-bold text-slate-900">Sign In to Submit &amp; Track Library Requests</div>
+          <p class="text-sm text-slate-600">Students can submit book return/renewal requests and track their own submissions; librarians use Staff Login to approve or complete requests.</p>
+          <button type="button" onclick="window.portalApp.openAuthModal('student')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold">
+            Sign In
+          </button>
+        </div>
+
+        <div id="library-authed-content" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <form id="library-form" class="card p-5 space-y-3 h-fit">
+            <h2 class="text-base font-bold text-slate-900">New Book Return / Renewal</h2>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Request Type</label>
+              <select id="lib-type" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="Book Renewal">Book Renewal</option>
+                <option value="Book Return">Book Return</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Book Title *</label>
+              <input id="lib-title" type="text" required placeholder="e.g., Operating System Concepts" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Call Number / Book Code</label>
+              <input id="lib-code" type="text" placeholder="e.g., QA76.76" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Notes</label>
+              <textarea id="lib-notes" rows="2" placeholder="Optional drop-off time or renewal reason" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
+            </div>
+            <button type="submit" class="w-full px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+              Submit Library Request
+            </button>
+          </form>
+
+          <div class="lg:col-span-2 space-y-3">
+            <div class="card p-3.5 flex flex-wrap gap-2">
+              <input id="lib-search" type="search" placeholder="Search by Request ID or book title..." class="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg border border-slate-300 text-sm" />
+              <select id="lib-filter-status" class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Completed">Completed</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+            <div id="library-requests-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. ATTENDANCE HELP -->
+      <section id="section-attendance" class="portal-section space-y-5">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Attendance Help &amp; Calculator</h1>
+          <p class="text-sm text-slate-500">Check your attendance standing against a sample 75% benchmark.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="card p-5 space-y-4">
+            <h2 class="text-base font-bold text-slate-900">Attendance Percentage Calculator</h2>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="att-attended" class="block text-xs font-semibold text-slate-700 mb-1">Classes Attended</label>
+                <input id="att-attended" type="number" min="0" value="34" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label for="att-total" class="block text-xs font-semibold text-slate-700 mb-1">Total Classes Held</label>
+                <input id="att-total" type="number" min="1" value="48" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              </div>
+            </div>
+            <div id="att-result-box" class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-sm"></div>
+          </div>
+
+          <div class="card p-5 space-y-3">
+            <h2 class="text-base font-bold text-slate-900">Common Attendance Questions (Sample Policy)</h2>
+            <div class="text-sm text-slate-600 space-y-2">
+              <p><strong>1. Medical or On-Duty Leave:</strong> Submit supporting documents to Academic Affairs &amp; Exam Cell within 5 working days.</p>
+              <p><strong>2. Biometric / Portal Mismatch:</strong> If your attendance log looks wrong, raise a Helpdesk ticket under <em>Academics &amp; Exams</em>.</p>
+            </div>
+            <button type="button" id="att-raise-ticket-btn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+              Raise Attendance Ticket
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. MY REQUESTS -->
+      <section id="section-my-requests" class="portal-section space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">My Requests &amp; History</h1>
+            <p class="text-sm text-slate-500">Unified personal history across Helpdesk Tickets, Library Requests, and your Lost &amp; Found posts.</p>
+          </div>
+          <button type="button" id="my-requests-refresh-btn" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
+            Refresh History
+          </button>
+        </div>
+
+        <div id="my-requests-auth-gate" class="hidden card p-6 space-y-3">
+          <div class="font-bold text-slate-900">Sign In to View Your Personal Request History</div>
+          <p class="text-sm text-slate-600">
+            For security and privacy, request tracking is restricted to your authenticated institutional account. Students can never view another student's requests.
+          </p>
+          <button type="button" onclick="window.portalApp.openAuthModal('student')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold">
+            Student Sign In
+          </button>
+        </div>
+
+        <div id="my-requests-content" class="hidden space-y-4">
+          <div class="card p-4 flex flex-wrap gap-2.5">
+            <input id="my-req-search" type="search" placeholder="Search by ID (CAMP-101, LIB-101), title, or status..." class="flex-1 min-w-[220px] px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <select id="my-req-kind" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+              <option value="All">All Types</option>
+              <option value="helpdesk">Helpdesk Complaints</option>
+              <option value="library">Library Requests</option>
+              <option value="lost-found">My Lost &amp; Found</option>
+            </select>
+          </div>
+          <div id="my-requests-list" class="space-y-3"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- AUTH MODAL (Student Login / Student Sign Up / Staff Login) -->
+  <div id="auth-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="card w-full max-w-md p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 id="auth-modal-title" class="text-lg font-bold text-slate-900">Campus Portal Sign In</h2>
+        <button type="button" id="close-auth-modal" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl">
+        <button type="button" class="auth-tab-btn py-1.5 rounded-lg text-xs font-semibold bg-white text-blue-700 shadow-sm" data-auth-tab="student">
+          Student Login
+        </button>
+        <button type="button" class="auth-tab-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600" data-auth-tab="register">
+          Student Sign Up
+        </button>
+        <button type="button" class="auth-tab-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600" data-auth-tab="staff">
+          Staff / Admin
+        </button>
+      </div>
+
+      <div class="demo-banner space-y-1">
+        <div class="font-bold text-xs">DEMO MODE Credentials (Local Backend Auth Active)</div>
+        <p class="text-[11px] leading-snug">
+          Passwords are <code>scrypt</code>-hashed and verified via signed <code>HttpOnly</code> session cookies. Pre-seeded demo accounts below are for workshop testing only—replace with institutional SSO/LDAP in production.
+        </p>
+      </div>
+
+      <!-- Student Login Form -->
+      <form id="student-login-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Institutional Email</label>
+          <input id="stu-login-email" type="email" required placeholder="aarav.sharma@campus.edu" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+          <input id="stu-login-password" type="password" required placeholder="Enter password" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+        </div>
+        <div class="bg-blue-50 border border-blue-100 rounded-lg p-2.5 text-xs space-y-1.5">
+          <div class="font-semibold text-blue-900">Quick Fill Demo Student:</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="fill-demo-btn px-2 py-1 rounded bg-white border border-blue-200 text-blue-700 font-semibold" data-role="student" data-email="aarav.sharma@campus.edu" data-pass="Student@123">
+              Aarav (aarav.sharma@campus.edu)
+            </button>
+            <button type="button" class="fill-demo-btn px-2 py-1 rounded bg-white border border-blue-200 text-blue-700 font-semibold" data-role="student" data-email="priya.nair@campus.edu" data-pass="Student@123">
+              Priya (priya.nair@campus.edu)
+            </button>
+          </div>
+        </div>
+        <div id="stu-login-error" class="hidden text-xs font-semibold text-rose-600"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+          Sign In as Student
+        </button>
+      </form>
+
+      <!-- Student Registration Form -->
+      <form id="student-register-form" class="hidden space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+          <input id="reg-name" type="text" required placeholder="e.g., Rohan Verma" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Institutional Email *</label>
+          <input id="reg-email" type="email" required placeholder="rohan.verma@campus.edu" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          <p class="text-[11px] text-slate-400 mt-0.5">Must be an institutional domain (.edu, .ac.in, campus.edu, etc.)</p>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number <span class="text-slate-400 font-normal">(Optional)</span></label>
+          <input id="reg-phone" type="tel" placeholder="+91 98111 22334" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Password * <span class="text-slate-400 font-normal">(min 6 chars)</span></label>
+          <input id="reg-password" type="password" required minlength="6" placeholder="Create a password" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+        </div>
+        <div id="reg-error" class="hidden text-xs font-semibold text-rose-600"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+          Create Student Account
+        </button>
+      </form>
+
+      <!-- Staff / Admin Login Form -->
+      <form id="staff-login-form" class="hidden space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Staff Institutional Email</label>
+          <input id="staff-login-email" type="email" required placeholder="admin.helpdesk@campus.edu" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Staff Password</label>
+          <input id="staff-login-password" type="password" required placeholder="Enter staff password" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+        </div>
+        <div class="bg-indigo-50 border border-indigo-100 rounded-lg p-2.5 text-xs space-y-1.5">
+          <div class="font-semibold text-indigo-900">Quick Fill Demo Staff / Admin:</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="fill-demo-btn px-2 py-1 rounded bg-white border border-indigo-200 text-indigo-700 font-semibold" data-role="staff" data-email="admin.helpdesk@campus.edu" data-pass="Staff@123">
+              Campus Admin (admin.helpdesk@campus.edu)
+            </button>
+            <button type="button" class="fill-demo-btn px-2 py-1 rounded bg-white border border-indigo-200 text-indigo-700 font-semibold" data-role="staff" data-email="it.lead@campus.edu" data-pass="Staff@123">
+              IT Lead (it.lead@campus.edu)
+            </button>
+          </div>
+        </div>
+        <div id="staff-login-error" class="hidden text-xs font-semibold text-rose-600"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold">
+          Sign In to Staff Triage Portal
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div id="profile-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="card w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-slate-900">My Campus Profile</h2>
+        <button type="button" id="close-profile-modal" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <form id="profile-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+          <input id="prof-name" type="text" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Institutional Email</label>
+          <input id="prof-email" type="email" readonly class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Optional Phone Number</label>
+          <input id="prof-phone" type="tel" placeholder="+91 98765 43210" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+        </div>
+        <div id="prof-role-info" class="text-xs text-slate-500 bg-slate-50 rounded-lg p-2.5"></div>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" id="profile-logout-btn" class="px-3.5 py-2 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold">
+            Log Out
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+            Save Profile
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- STAFF TICKET MANAGE MODAL -->
+  <div id="manage-ticket-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="card w-full max-w-lg p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 id="manage-modal-title" class="text-lg font-bold text-slate-900">Manage Ticket</h2>
+        <button type="button" id="close-manage-modal" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <div id="manage-ticket-meta" class="text-xs text-slate-600 bg-slate-50 rounded-xl p-3 space-y-1"></div>
+      <form id="manage-ticket-form" class="space-y-3">
+        <input id="manage-ticket-id" type="hidden" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+            <select id="manage-status" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Priority</label>
+            <select id="manage-priority" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Department</label>
+            <select id="manage-category" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Staff Resolution / Update Note</label>
+          <textarea id="manage-note" rows="3" placeholder="Explain action taken for the student..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="cancel-manage-btn" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Save Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EVIDENCE LIGHTBOX MODAL -->
+  <div id="evidence-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="card w-full max-w-2xl p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 id="evidence-modal-title" class="text-base font-bold text-slate-900">Photo Evidence</h2>
+        <button type="button" id="close-evidence-modal" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <div class="bg-slate-900 rounded-xl p-2 flex items-center justify-center max-h-[70vh] overflow-hidden">
+        <img id="evidence-modal-img" alt="Ticket photo evidence" class="max-h-[66vh] w-auto object-contain rounded" />
+      </div>
+    </div>
+  </div>
+
+  <!-- GEMINI AI CONFIG MODAL -->
+  <div id="ai-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="card w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-slate-900">AI Triage Configuration</h2>
+        <button type="button" id="close-ai-modal" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600">
+        The portal works out-of-the-box using its built-in Smart Fallback classifier. Optionally paste a Google Gemini API key (stored in your browser session) to enable live <code>gemini-2.5-flash</code> triage.
+      </p>
+      <input id="gemini-key-input" type="password" placeholder="AIza..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+      <div class="flex justify-between gap-2">
+        <button type="button" id="clear-ai-key-btn" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Use Smart Fallback</button>
+        <button type="button" id="save-ai-key-btn" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold">Save Key</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

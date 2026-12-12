@@ -1,0 +1,14 @@
+{
+  "name": "campus-helpdesk-triage",
+  "version": "3.0.0",
+  "description": "PS-02: Smart Campus Portal & Helpdesk Triage with AI auto-classification, RBAC authentication, photo evidence, and campus modules.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/smoke-test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.0"
+  }
+}

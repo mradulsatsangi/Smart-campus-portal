@@ -1,0 +1,703 @@
+{
+  "users": [
+    {
+      "id": "USR-STU-1",
+      "name": "Aarav Sharma",
+      "email": "aarav.sharma@campus.edu",
+      "phone": "+91 98765 43210",
+      "role": "student",
+      "department": "B.Tech CSE (3rd Year)",
+      "passwordHash": "2f77718e1b68f6d6ccbf27b759a2f70a:a34a4b8539998123d5e49d70029d3208b0b25962e9cacc749dd3dd7064cb494b98f1aa250091135c1f652cf00de3855f48b8f3db20b02f86b38dd0f3cafbc966",
+      "isDemoAccount": true,
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "USR-STU-2",
+      "name": "Priya Nair",
+      "email": "priya.nair@campus.edu",
+      "phone": "+91 98220 11223",
+      "role": "student",
+      "department": "B.Tech IT (2nd Year)",
+      "passwordHash": "d4cfe9bdb31bfa2188a2c417e932aa2b:37b8550abe199b98ab00e821cbaad6555995efeca0f854c291e7c871fcc3fe89ee799cd259bcd6e20b18e6788aff67ebe855b301a3fc6cedcdbc988958e62f8c",
+      "isDemoAccount": true,
+      "createdAt": "2026-12-01T09:05:00.000Z"
+    },
+    {
+      "id": "USR-STAFF-1",
+      "name": "Dr. Meera Kulkarni",
+      "email": "admin.helpdesk@campus.edu",
+      "phone": "Ext. 4001",
+      "role": "staff",
+      "department": "All Departments",
+      "passwordHash": "c0833e7084fc35bce1c4e6b48c4f80ad:d544c9ee4c073e16d1ef672972c8fa3560cf57519eb9288ea5a0d05ffb08ab08ea5a2566835ac0f8b13d9e97be4e844f247da7468f6dded75218ed71d0eb04d2",
+      "isDemoAccount": true,
+      "createdAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "USR-STAFF-2",
+      "name": "Vikram Rao",
+      "email": "it.lead@campus.edu",
+      "phone": "Ext. 4102",
+      "role": "staff",
+      "department": "IT Support",
+      "passwordHash": "d2dc9938398326ef4044f286fac7006d:0d97dfcb21d744b576ebcb80ec91f100495fb7cf863c8bba7cc60a32993a89d436505d8b3d64798b94aa78f62d3f62b64954cafb081ea4460c7445d51f9f5160",
+      "isDemoAccount": true,
+      "createdAt": "2026-12-01T08:05:00.000Z"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "CAMP-101",
+      "title": "Library 2nd floor Wi-Fi outage during online quiz",
+      "description": "The Wi-Fi in Library 2nd floor has been down for 2 hours and 40 students have an online quiz starting shortly.",
+      "location": "Central Library, 2nd Floor",
+      "reporterName": "Aarav Sharma",
+      "reporterEmail": "aarav.sharma@campus.edu",
+      "reporterPhone": "+91 98765 43210",
+      "category": "IT Support",
+      "priority": "Urgent",
+      "status": "In Progress",
+      "aiSummary": "Library 2F Wi-Fi outage impacting active online quiz.",
+      "suggestedAction": "Inspect and reboot Access Point AP-LIB-2F immediately.",
+      "triageMode": "smart-fallback",
+      "staffNote": "Network technician dispatched to Library 2nd floor rack.",
+      "evidence": null,
+      "createdAt": "2026-12-10T08:30:00.000Z",
+      "updatedAt": "2026-12-10T08:45:00.000Z",
+      "history": [
+        {
+          "at": "2026-12-10T08:30:00.000Z",
+          "actor": "Aarav Sharma (Student)",
+          "action": "Ticket submitted & auto-triaged to IT Support (Urgent)."
+        },
+        {
+          "at": "2026-12-10T08:45:00.000Z",
+          "actor": "Vikram Rao (Staff)",
+          "action": "Status changed to In Progress — Network technician dispatched to Library 2nd floor rack."
+        }
+      ]
+    },
+    {
+      "id": "CAMP-102",
+      "title": "Water pipe leakage in Hostel B washroom",
+      "description": "A ceiling pipe near Room 204 washroom is leaking continuously and water is pooling in the corridor.",
+      "location": "Hostel B, 2nd Floor",
+      "reporterName": "Priya Nair",
+      "reporterEmail": "priya.nair@campus.edu",
+      "reporterPhone": "+91 98220 11223",
+      "category": "Facilities",
+      "priority": "High",
+      "status": "Open",
+      "aiSummary": "Continuous ceiling pipe leak in Hostel B 2nd floor.",
+      "suggestedAction": "Shut off branch valve and send plumber to Hostel B.",
+      "triageMode": "smart-fallback",
+      "staffNote": "",
+      "evidence": null,
+      "createdAt": "2026-12-10T09:10:00.000Z",
+      "updatedAt": "2026-12-10T09:10:00.000Z",
+      "history": [
+        {
+          "at": "2026-12-10T09:10:00.000Z",
+          "actor": "Priya Nair (Student)",
+          "action": "Ticket submitted & auto-triaged to Facilities (High)."
+        }
+      ]
+    },
+    {
+      "id": "CAMP-103",
+      "title": "Main Seminar Hall rear door lock jammed",
+      "description": "The electronic exit lock on the rear door of Main Seminar Hall is stuck and cannot be latched properly.",
+      "location": "Academic Block A, Main Seminar Hall",
+      "reporterName": "Aarav Sharma",
+      "reporterEmail": "aarav.sharma@campus.edu",
+      "reporterPhone": "+91 98765 43210",
+      "category": "Campus Security",
+      "priority": "High",
+      "status": "Open",
+      "aiSummary": "Jammed rear door lock at Main Seminar Hall.",
+      "suggestedAction": "Send security officer and locksmith to secure entrance.",
+      "triageMode": "smart-fallback",
+      "staffNote": "",
+      "evidence": null,
+      "createdAt": "2026-12-10T09:40:00.000Z",
+      "updatedAt": "2026-12-10T09:40:00.000Z",
+      "history": [
+        {
+          "at": "2026-12-10T09:40:00.000Z",
+          "actor": "Aarav Sharma (Student)",
+          "action": "Ticket submitted & auto-triaged to Campus Security (High)."
+        }
+      ]
+    },
+    {
+      "id": "CAMP-104",
+      "title": "Exam portal login error when downloading admit card",
+      "description": "Every time I sign in to the exam portal, it loops back to the login screen without showing my admit card.",
+      "location": "Online / Exam Portal",
+      "reporterName": "Priya Nair",
+      "reporterEmail": "priya.nair@campus.edu",
+      "reporterPhone": "+91 98220 11223",
+      "category": "Academics & Exams",
+      "priority": "Medium",
+      "status": "In Progress",
+      "aiSummary": "Exam portal session loop blocking admit card download.",
+      "suggestedAction": "Verify student enrollment flag and clear portal cache.",
+      "triageMode": "smart-fallback",
+      "staffNote": "Exam Cell verifying semester registration status.",
+      "evidence": null,
+      "createdAt": "2026-12-10T10:15:00.000Z",
+      "updatedAt": "2026-12-10T11:00:00.000Z",
+      "history": [
+        {
+          "at": "2026-12-10T10:15:00.000Z",
+          "actor": "Priya Nair (Student)",
+          "action": "Ticket submitted & auto-triaged to Academics & Exams (Medium)."
+        },
+        {
+          "at": "2026-12-10T11:00:00.000Z",
+          "actor": "Dr. Meera Kulkarni (Staff)",
+          "action": "Status changed to In Progress — Exam Cell verifying semester registration status."
+        }
+      ]
+    },
+    {
+      "id": "CAMP-105",
+      "title": "Hostel A water cooler not cooling properly",
+      "description": "The drinking water cooler on the ground floor of Hostel A is dispensing lukewarm water since yesterday.",
+      "location": "Hostel A, Ground Floor",
+      "reporterName": "Aarav Sharma",
+      "reporterEmail": "aarav.sharma@campus.edu",
+      "reporterPhone": "+91 98765 43210",
+      "category": "Hostel & Mess",
+      "priority": "Medium",
+      "status": "Resolved",
+      "aiSummary": "Hostel A ground floor water cooler compressor issue.",
+      "suggestedAction": "Schedule technician check on cooler thermostat.",
+      "triageMode": "smart-fallback",
+      "staffNote": "Thermostat replaced and water temperature verified.",
+      "evidence": null,
+      "createdAt": "2026-12-09T14:20:00.000Z",
+      "updatedAt": "2026-12-10T07:50:00.000Z",
+      "history": [
+        {
+          "at": "2026-12-09T14:20:00.000Z",
+          "actor": "Aarav Sharma (Student)",
+          "action": "Ticket submitted & auto-triaged to Hostel & Mess (Medium)."
+        },
+        {
+          "at": "2026-12-10T07:50:00.000Z",
+          "actor": "Dr. Meera Kulkarni (Staff)",
+          "action": "Status changed to Resolved — Thermostat replaced and water temperature verified."
+        }
+      ]
+    },
+    {
+      "id": "CAMP-106",
+      "title": "Lecture Hall 3 projector HDMI cable loose",
+      "description": "The podium HDMI cable flickers whenever someone touches the lectern during morning lectures.",
+      "location": "Academic Block B, Lecture Hall 3",
+      "reporterName": "Priya Nair",
+      "reporterEmail": "priya.nair@campus.edu",
+      "reporterPhone": "+91 98220 11223",
+      "category": "IT Support",
+      "priority": "Low",
+      "status": "Open",
+      "aiSummary": "Loose HDMI cable at Lecture Hall 3 podium projector.",
+      "suggestedAction": "Replace HDMI patch cable during break hours.",
+      "triageMode": "smart-fallback",
+      "staffNote": "",
+      "evidence": null,
+      "createdAt": "2026-12-10T11:25:00.000Z",
+      "updatedAt": "2026-12-10T11:25:00.000Z",
+      "history": [
+        {
+          "at": "2026-12-10T11:25:00.000Z",
+          "actor": "Priya Nair (Student)",
+          "action": "Ticket submitted & auto-triaged to IT Support (Low)."
+        }
+      ]
+    },
+    {
+      "id": "CAMP-107",
+      "title": "Computer Lab 4 printer offline",
+      "description": "Lab 4 network printer shows offline status for all student terminals ahead of lab report submission.",
+      "location": "Innovation Wing, Lab 4",
+      "reporterName": "Aarav Sharma",
+      "reporterEmail": "aarav.sharma@campus.edu",
+      "reporterPhone": "+91 98765 43210",
+      "category": "IT Support",
+      "priority": "High",
+      "status": "Open",
+      "aiSummary": "Computer Lab 4 shared printer unreachable.",
+      "suggestedAction": "Check print spooler and ethernet port in Lab 4.",
+      "triageMode": "smart-fallback",
+      "staffNote": "",
+      "evidence": null,
+      "createdAt": "2026-12-11T08:00:00.000Z",
+      "updatedAt": "2026-12-11T08:00:00.000Z",
+      "history": [
+        {
+          "at": "2026-12-11T08:00:00.000Z",
+          "actor": "Aarav Sharma (Student)",
+          "action": "Ticket submitted & auto-triaged to IT Support (High)."
+        }
+      ]
+    },
+    {
+      "id": "CAMP-108",
+      "title": "Library Reading Room ceiling fan rattling",
+      "description": "Ceiling fan #4 in the quiet reading room makes a loud clicking sound at medium speed.",
+      "location": "Central Library, 1st Floor Reading Room",
+      "reporterName": "Priya Nair",
+      "reporterEmail": "priya.nair@campus.edu",
+      "reporterPhone": "+91 98220 11223",
+      "category": "Library",
+      "priority": "Low",
+      "status": "Resolved",
+      "aiSummary": "Noisy ceiling fan in Library 1F Reading Room.",
+      "suggestedAction": "Tighten fan mount and lubricate bearing.",
+      "triageMode": "smart-fallback",
+      "staffNote": "Maintenance tightened mounting bracket after closing hours.",
+      "evidence": null,
+      "createdAt": "2026-12-08T16:10:00.000Z",
+      "updatedAt": "2026-12-09T10:15:00.000Z",
+      "history": [
+        {
+          "at": "2026-12-08T16:10:00.000Z",
+          "actor": "Priya Nair (Student)",
+          "action": "Ticket submitted & auto-triaged to Library (Low)."
+        },
+        {
+          "at": "2026-12-09T10:15:00.000Z",
+          "actor": "Dr. Meera Kulkarni (Staff)",
+          "action": "Status changed to Resolved — Maintenance tightened mounting bracket after closing hours."
+        }
+      ]
+    }
+  ],
+  "facilities": [
+    {
+      "id": "FAC-1",
+      "name": "IT Helpdesk & Network Center",
+      "category": "IT Support",
+      "location": "Innovation Block, Ground Floor, Room 104",
+      "contactPerson": "Vikram Rao (Sample Contact)",
+      "contactInfo": "it-desk@campus.edu • Ext. 4102",
+      "hours": "Mon–Sat, 8:30 AM – 6:30 PM",
+      "handles": [
+        "Campus Wi-Fi",
+        "LMS & Portal Logins",
+        "Classroom Projectors",
+        "Lab PCs & Printers"
+      ],
+      "isSample": true
+    },
+    {
+      "id": "FAC-2",
+      "name": "Campus Maintenance & Estate Office",
+      "category": "Facilities",
+      "location": "Admin Annex, Basement Wing B",
+      "contactPerson": "Suresh Verma (Sample Contact)",
+      "contactInfo": "maintenance@campus.edu • Ext. 4210",
+      "hours": "Mon–Sat, 8:00 AM – 7:00 PM (24/7 Emergency Electrical)",
+      "handles": [
+        "Plumbing & Water Leaks",
+        "Electrical Outages",
+        "AC & Fans",
+        "Classroom Furniture"
+      ],
+      "isSample": true
+    },
+    {
+      "id": "FAC-3",
+      "name": "Hostel Warden & Mess Office",
+      "category": "Hostel & Mess",
+      "location": "Hostel A Courtyard, Warden Cabin",
+      "contactPerson": "Anjali Deshmukh (Sample Contact)",
+      "contactInfo": "warden@campus.edu • Ext. 4305",
+      "hours": "Daily, 7:30 AM – 9:30 PM",
+      "handles": [
+        "Dorm Room Repairs",
+        "Drinking Water Coolers",
+        "Mess Hygiene & Timings",
+        "Laundry Area"
+      ],
+      "isSample": true
+    },
+    {
+      "id": "FAC-4",
+      "name": "Academic Affairs & Exam Cell",
+      "category": "Academics & Exams",
+      "location": "Main Academic Block, 1st Floor, Room 202",
+      "contactPerson": "Prof. R. Subramanian (Sample Contact)",
+      "contactInfo": "exams@campus.edu • Ext. 4412",
+      "hours": "Mon–Fri, 9:30 AM – 5:00 PM",
+      "handles": [
+        "Admit Cards",
+        "Attendance Queries",
+        "Exam Timetables",
+        "Grade & Registration Issues"
+      ],
+      "isSample": true
+    },
+    {
+      "id": "FAC-5",
+      "name": "Campus Security Control Room",
+      "category": "Campus Security",
+      "location": "Main Gate Security Plaza",
+      "contactPerson": "Capt. Arvind Singh (Sample Contact)",
+      "contactInfo": "security@campus.edu • Ext. 4999 (24/7)",
+      "hours": "24/7 Active Desk",
+      "handles": [
+        "Broken Door Locks",
+        "ID Card Access",
+        "CCTV & Gate Safety",
+        "Lost & Found Safekeeping"
+      ],
+      "isSample": true
+    },
+    {
+      "id": "FAC-6",
+      "name": "Central Library Circulation Desk",
+      "category": "Library",
+      "location": "Central Library, Ground Floor Atrium",
+      "contactPerson": "Kavita Menon (Sample Contact)",
+      "contactInfo": "library@campus.edu • Ext. 4501",
+      "hours": "Mon–Sat, 8:00 AM – 9:00 PM",
+      "handles": [
+        "Book Issues & Returns",
+        "Book Renewals",
+        "Reading Room Quiet Zones",
+        "E-Journal Access"
+      ],
+      "isSample": true
+    },
+    {
+      "id": "FAC-7",
+      "name": "Sports & Athletics Complex",
+      "category": "Sports & Athletics",
+      "location": "Indoor Stadium Pavilion, Counter 1",
+      "contactPerson": "Coach Deepak Negi (Sample Contact)",
+      "contactInfo": "sports@campus.edu • Ext. 4608",
+      "hours": "Daily, 6:00 AM – 8:30 PM",
+      "handles": [
+        "Equipment Issue/Return",
+        "Court Bookings",
+        "Gym Access",
+        "Tournament Gear"
+      ],
+      "isSample": true
+    }
+  ],
+  "sportsEquipment": [
+    {
+      "id": "SPT-101",
+      "name": "Yonex Badminton Racket Set (Pair + Shuttles)",
+      "category": "Racket Sports",
+      "counter": "Indoor Court Desk",
+      "status": "Available",
+      "borrower": "",
+      "updatedAt": "2026-12-10T08:00:00.000Z",
+      "isSample": true
+    },
+    {
+      "id": "SPT-102",
+      "name": "Nivia Official Size 5 Football",
+      "category": "Field Sports",
+      "counter": "Main Ground Gear Room",
+      "status": "Issued",
+      "borrower": "Sample: CSE 3rd Year Team",
+      "updatedAt": "2026-12-10T09:15:00.000Z",
+      "isSample": true
+    },
+    {
+      "id": "SPT-103",
+      "name": "Spalding Indoor Basketball",
+      "category": "Court Sports",
+      "counter": "Indoor Court Desk",
+      "status": "Available",
+      "borrower": "",
+      "updatedAt": "2026-12-10T08:00:00.000Z",
+      "isSample": true
+    },
+    {
+      "id": "SPT-104",
+      "name": "Cricket Practice Kit (Bat, Pads, 2 Leather Balls)",
+      "category": "Field Sports",
+      "counter": "Main Ground Gear Room",
+      "status": "Available",
+      "borrower": "",
+      "updatedAt": "2026-12-10T08:00:00.000Z",
+      "isSample": true
+    },
+    {
+      "id": "SPT-105",
+      "name": "Table Tennis Paddles (4x) & 3-Star Balls",
+      "category": "Indoor Games",
+      "counter": "Student Activity Center",
+      "status": "Issued",
+      "borrower": "Sample: Hostel B Rec Room",
+      "updatedAt": "2026-12-10T10:30:00.000Z",
+      "isSample": true
+    },
+    {
+      "id": "SPT-106",
+      "name": "Tournament Chess Board & Digital Clock",
+      "category": "Indoor Games",
+      "counter": "Student Activity Center",
+      "status": "Available",
+      "borrower": "",
+      "updatedAt": "2026-12-10T08:00:00.000Z",
+      "isSample": true
+    },
+    {
+      "id": "SPT-107",
+      "name": "Volleyball & Portable Net Tension Kit",
+      "category": "Court Sports",
+      "counter": "Main Ground Gear Room",
+      "status": "Available",
+      "borrower": "",
+      "updatedAt": "2026-12-10T08:00:00.000Z",
+      "isSample": true
+    }
+  ],
+  "libraryRequests": [
+    {
+      "id": "LIB-101",
+      "requestType": "Book Renewal",
+      "bookTitle": "Introduction to Algorithms (CLRS 4th Ed.)",
+      "bookCode": "QA76.6 .C662",
+      "studentName": "Aarav Sharma",
+      "studentEmail": "aarav.sharma@campus.edu",
+      "notes": "Need 7 extra days for semester project reference.",
+      "status": "Approved",
+      "librarianNote": "Renewed for 7 days (Sample record).",
+      "createdAt": "2026-12-09T11:00:00.000Z",
+      "updatedAt": "2026-12-09T13:15:00.000Z",
+      "isSample": true,
+      "history": [
+        {
+          "at": "2026-12-09T11:00:00.000Z",
+          "actor": "Aarav Sharma",
+          "action": "Submitted Book Renewal request."
+        },
+        {
+          "at": "2026-12-09T13:15:00.000Z",
+          "actor": "Library Staff",
+          "action": "Marked Approved — Renewed for 7 days (Sample record)."
+        }
+      ]
+    },
+    {
+      "id": "LIB-102",
+      "requestType": "Book Return",
+      "bookTitle": "Clean Code: A Handbook of Agile Software Craftsmanship",
+      "bookCode": "QA76.76 .M37",
+      "studentName": "Aarav Sharma",
+      "studentEmail": "aarav.sharma@campus.edu",
+      "notes": "Dropped in Ground Floor return slot at 10 AM.",
+      "status": "Pending",
+      "librarianNote": "",
+      "createdAt": "2026-12-10T10:05:00.000Z",
+      "updatedAt": "2026-12-10T10:05:00.000Z",
+      "isSample": true,
+      "history": [
+        {
+          "at": "2026-12-10T10:05:00.000Z",
+          "actor": "Aarav Sharma",
+          "action": "Submitted Book Return request."
+        }
+      ]
+    },
+    {
+      "id": "LIB-103",
+      "requestType": "Book Renewal",
+      "bookTitle": "Designing Data-Intensive Applications",
+      "bookCode": "QA76.9 .K57",
+      "studentName": "Priya Nair",
+      "studentEmail": "priya.nair@campus.edu",
+      "notes": "Preparing for distributed systems viva.",
+      "status": "Completed",
+      "librarianNote": "Renewal processed at Circulation Counter 2.",
+      "createdAt": "2026-12-08T15:30:00.000Z",
+      "updatedAt": "2026-12-09T09:10:00.000Z",
+      "isSample": true,
+      "history": [
+        {
+          "at": "2026-12-08T15:30:00.000Z",
+          "actor": "Priya Nair",
+          "action": "Submitted Book Renewal request."
+        },
+        {
+          "at": "2026-12-09T09:10:00.000Z",
+          "actor": "Library Staff",
+          "action": "Marked Completed — Renewal processed at Circulation Counter 2."
+        }
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "id": "NOT-101",
+      "title": "Sample Notice: Scheduled Campus Wi-Fi Maintenance Window",
+      "date": "2026-12-14",
+      "category": "IT & Network",
+      "description": "Sample announcement: Core router firmware updates will run Sunday 2:00 AM – 4:00 AM across Academic Blocks A & B.",
+      "postedBy": "IT Helpdesk (Sample)",
+      "isSample": true,
+      "createdAt": "2026-12-10T07:00:00.000Z"
+    },
+    {
+      "id": "NOT-102",
+      "title": "Sample Notice: End-Semester Exam Admit Card Verification",
+      "date": "2026-12-15",
+      "category": "Academics",
+      "description": "Sample announcement: Students with portal login or attendance clearance questions should submit an Academics & Exams ticket before Friday 4:00 PM.",
+      "postedBy": "Exam Cell (Sample)",
+      "isSample": true,
+      "createdAt": "2026-12-10T08:00:00.000Z"
+    },
+    {
+      "id": "NOT-103",
+      "title": "Sample Notice: Central Library Extended Reading Hours",
+      "date": "2026-12-12",
+      "category": "Library",
+      "description": "Sample announcement: Ground & 1st floor reading rooms stay open until 11:00 PM during exam preparation weeks.",
+      "postedBy": "Central Library (Sample)",
+      "isSample": true,
+      "createdAt": "2026-12-09T12:00:00.000Z"
+    },
+    {
+      "id": "NOT-104",
+      "title": "Sample Notice: Inter-Department Badminton & Chess Trials",
+      "date": "2026-12-18",
+      "category": "Events & Sports",
+      "description": "Sample announcement: Register at the Sports Complex Indoor Court Desk; check equipment availability in the Sports Equipment tab.",
+      "postedBy": "Sports Complex (Sample)",
+      "isSample": true,
+      "createdAt": "2026-12-08T10:00:00.000Z"
+    }
+  ],
+  "lostFound": [
+    {
+      "id": "LF-101",
+      "type": "Found",
+      "itemName": "Blue Insulated Water Bottle (Steel)",
+      "location": "Central Library, 2nd Floor Table 6",
+      "date": "2026-12-10",
+      "description": "Found near charging pillar; handed to Security Control Room.",
+      "status": "Unclaimed",
+      "reporterName": "Kavita Menon (Sample)",
+      "reporterEmail": "library@campus.edu",
+      "isSample": true,
+      "createdAt": "2026-12-10T11:30:00.000Z"
+    },
+    {
+      "id": "LF-102",
+      "type": "Lost",
+      "itemName": "Casio Scientific Calculator (fx-991EX)",
+      "location": "Academic Block B, Lecture Hall 3",
+      "date": "2026-12-10",
+      "description": "Black slide cover with initials A.S. scratched on back.",
+      "status": "Unclaimed",
+      "reporterName": "Aarav Sharma",
+      "reporterEmail": "aarav.sharma@campus.edu",
+      "isSample": true,
+      "createdAt": "2026-12-10T13:10:00.000Z"
+    },
+    {
+      "id": "LF-103",
+      "type": "Found",
+      "itemName": "USB-C Laptop Charger (65W)",
+      "location": "Innovation Wing, Lab 4",
+      "date": "2026-12-09",
+      "description": "Left plugged into workstation #12.",
+      "status": "Claimed",
+      "reporterName": "Vikram Rao",
+      "reporterEmail": "it.lead@campus.edu",
+      "isSample": true,
+      "createdAt": "2026-12-09T17:00:00.000Z"
+    },
+    {
+      "id": "LF-104",
+      "type": "Lost",
+      "itemName": "Spiral Physics Lab Notebook",
+      "location": "Main Canteen Outdoor Seating",
+      "date": "2026-12-11",
+      "description": "Teal cover with graph sheets tucked inside.",
+      "status": "Unclaimed",
+      "reporterName": "Priya Nair",
+      "reporterEmail": "priya.nair@campus.edu",
+      "isSample": true,
+      "createdAt": "2026-12-11T09:00:00.000Z"
+    }
+  ],
+  "busRoutes": [
+    {
+      "id": "BUS-1",
+      "routeName": "Sample Route R1: City Center ↔ Main Gate",
+      "stops": [
+        "City Center Plaza",
+        "Metro Station East",
+        "Tech Park Gate",
+        "Campus Main Gate"
+      ],
+      "morningDepartures": [
+        "07:30 AM",
+        "08:15 AM",
+        "09:00 AM"
+      ],
+      "eveningDepartures": [
+        "04:30 PM",
+        "05:30 PM",
+        "06:30 PM"
+      ],
+      "notes": "Static sample timetable only (no live GPS tracking).",
+      "isSample": true
+    },
+    {
+      "id": "BUS-2",
+      "routeName": "Sample Route R2: Hostel Loop ↔ Academic Block",
+      "stops": [
+        "Hostel A",
+        "Hostel B",
+        "Sports Complex",
+        "Central Library",
+        "Academic Block A"
+      ],
+      "morningDepartures": [
+        "08:00 AM",
+        "08:30 AM",
+        "09:00 AM",
+        "09:30 AM"
+      ],
+      "eveningDepartures": [
+        "04:00 PM",
+        "05:00 PM",
+        "06:00 PM"
+      ],
+      "notes": "Runs Mon–Sat during regular class weeks (sample schedule).",
+      "isSample": true
+    },
+    {
+      "id": "BUS-3",
+      "routeName": "Sample Route R3: Railway Junction ↔ Campus",
+      "stops": [
+        "Railway Junction Gate 2",
+        "Civil Lines",
+        "Ring Road Circle",
+        "Campus Main Gate"
+      ],
+      "morningDepartures": [
+        "07:15 AM",
+        "08:20 AM"
+      ],
+      "eveningDepartures": [
+        "05:15 PM",
+        "06:45 PM"
+      ],
+      "notes": "Static sample route for workshop demonstration.",
+      "isSample": true
+    }
+  ]
+}
